@@ -17,7 +17,8 @@ export default function App() {
         showVisualize={app.showVisualize}
         setShowVisualize={app.setShowVisualize}
         showXmlToString={app.showXmlToString}
-        toggleXmlToString={app.toggleXmlToString}
+        indent={app.indent}
+        setIndent={app.setIndent}
         setShowXmlToString={app.setShowXmlToString}
         prettify={app.prettify}
       />
