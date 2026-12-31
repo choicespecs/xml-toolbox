@@ -1,3 +1,4 @@
+import { Pill } from "@/components/badges/Pill"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import type { FlatDiff, DiffNode } from "@/features/diff"
@@ -24,15 +25,15 @@ export function DiffPanel({
   onCompare, onClear
 }: DiffPanelProps) {
   return (
-    <Card className="w-full max-w-2xl">
+    <Card className="w-full">
       <CardHeader>
         <CardTitle>XML Difference</CardTitle>
-        <CardDescription>Compare the two XML documents from the left editor.</CardDescription>
+        <CardDescription>Compare the original and revised documents. Expand a row to see both values.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-center">
           <Button onClick={onCompare} className="shrink-0">Compare XML</Button>
-          <Button variant="outline" onClick={onClear}>Clear Result</Button>
+          <Button variant="outline" onClick={onClear}>Clear</Button>
           <div className="ml-auto flex items-center gap-2 text-xs">
             <span>View:</span>
             <Button size="sm" variant={viewMode === "tree" ? "default" : "outline"} onClick={() => setViewMode("tree")}>Tree</Button>
@@ -67,17 +68,14 @@ export function DiffPanel({
                         {!d.same && (!d.leftPresent || !d.rightPresent) && (
                           <span className="text-[10px] rounded px-1 py-0.5 bg-amber-100 text-amber-900 border border-amber-300">missing</span>
                         )}
-                        <span
-                          className={`inline-block h-3 w-3 rounded-full ${d.same ? "bg-green-500" : "bg-red-500"}`}
-                          title={d.same ? "Same" : "Different"}
-                        />
+                        <Pill ok={d.same} />
                       </button>
 
                       {isOpen && (
                         <div className="mt-1 grid grid-cols-2 gap-3 rounded border p-2">
                           <div>
                             <div className="mb-1 text-[10px] uppercase opacity-70 flex items-center gap-2">
-                              Left {!d.leftPresent && (
+                              Original {!d.leftPresent && (
                                 <span className="rounded bg-rose-100 text-rose-900 border border-rose-300 px-1 py-0.5">missing</span>
                               )}
                             </div>
@@ -85,7 +83,7 @@ export function DiffPanel({
                           </div>
                           <div>
                             <div className="mb-1 text-[10px] uppercase opacity-70 flex items-center gap-2">
-                              Right {!d.rightPresent && (
+                              Revised {!d.rightPresent && (
                                 <span className="rounded bg-rose-100 text-rose-900 border border-rose-300 px-1 py-0.5">missing</span>
                               )}
                             </div>
@@ -111,7 +109,7 @@ export function DiffPanel({
         )}
       </CardContent>
       <CardFooter className="text-xs opacity-60">
-        Green = values are the same, Red = different. "Missing" means the node exists in only one XML. Click a row to view details.
+        A missing node appears in only one document.
       </CardFooter>
     </Card>
   )

@@ -1,8 +1,7 @@
 export function Pill({ ok }: { ok: boolean }) {
   return (
-    <span
-      className={`inline-block h-3 w-3 rounded-full ${ok ? "bg-green-500" : "bg-red-500"}`}
-      title={ok ? "Same" : "Different"}
-    />
-  );
+    <span className={`rounded px-2 py-0.5 text-xs font-medium ${ok ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-800"}`}>
+      {ok ? "Same" : "Changed"}
+    </span>
+  )
 }

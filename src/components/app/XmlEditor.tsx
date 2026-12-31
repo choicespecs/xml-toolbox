@@ -5,11 +5,11 @@ import { EditorView } from "@codemirror/view"
 const baseTheme = EditorView.theme({
   "&": {
     height: "100%",
-    fontSize: "13px",
+    fontSize: "14px",
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   },
-  ".cm-scroller": { overflow: "auto" },
-  ".cm-content": { padding: "8px 0" },
+  ".cm-scroller": { overflow: "auto", lineHeight: "1.7" },
+  ".cm-content": { padding: "14px 0" },
 })
 
 const extensions = [xml(), baseTheme]

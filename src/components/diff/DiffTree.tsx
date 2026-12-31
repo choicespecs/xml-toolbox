@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { DiffNode } from "@/features/diff";
 import { Badge } from "@/components/badges/Badge";
 import { Pill } from "@/components/badges/Pill";
@@ -25,7 +26,8 @@ function DiffTreeNode({
 
   return (
     <li>
-      <button type="button" className={rowClasses} onClick={isElement ? toggle : undefined} style={indent}>
+      <button type="button" className={rowClasses} aria-expanded={isElement ? isOpen : undefined} disabled={!isElement} onClick={isElement ? toggle : undefined} style={indent}>
+        {isElement && (isOpen ? <ChevronDown size={15} /> : <ChevronRight size={15} />)}
         <span className="font-mono text-xs flex-1 break-words">{label}</span>
         {isElement && node.diffCount > 0 && (
           <Badge>{node.diffCount} diff{node.diffCount > 1 ? "s" : ""}</Badge>
@@ -38,7 +40,7 @@ function DiffTreeNode({
         <div className="mt-1 grid grid-cols-2 gap-3 rounded border p-2 ml-3">
           <div>
             <div className="mb-1 text-[10px] uppercase opacity-70 flex items-center gap-2">
-              Left {!node.leftPresent && (
+              Original {!node.leftPresent && (
                 <span className="rounded bg-rose-100 text-rose-900 border border-rose-300 px-1 py-0.5">missing</span>
               )}
             </div>
@@ -46,7 +48,7 @@ function DiffTreeNode({
           </div>
           <div>
             <div className="mb-1 text-[10px] uppercase opacity-70 flex items-center gap-2">
-              Right {!node.rightPresent && (
+              Revised {!node.rightPresent && (
                 <span className="rounded bg-rose-100 text-rose-900 border border-rose-300 px-1 py-0.5">missing</span>
               )}
             </div>

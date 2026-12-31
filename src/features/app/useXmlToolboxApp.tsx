@@ -87,11 +87,11 @@ export function useXmlToolboxApp() {
 
   useEffect(() => {
     resetDiff()
-  }, [showDiff, active])
+  }, [showDiff, active, activeDoc?.text, activeDoc?.diffText])
 
   useEffect(() => {
     resetAnalyze()
-  }, [showAnalyze, active])
+  }, [showAnalyze, active, activeDoc?.text])
 
   useEffect(() => {
     if (showDiff && activeDoc && typeof activeDoc.diffText === "undefined") {
@@ -108,7 +108,7 @@ export function useXmlToolboxApp() {
   }
 
   const closeTab = (id: string) => {
-    setDocs((p) => p.filter((d) => d.id !== id))
+    setDocs((p) => p.length === 1 ? [makeDoc(1)] : p.filter((d) => d.id !== id))
   }
 
   const setText = (id: string, text: string) => {
@@ -130,13 +130,13 @@ export function useXmlToolboxApp() {
 
     const left = parseXMLSafe(activeDoc.text)
     if (!left.ok) {
-      setDiffError(`Left XML invalid: ${left.error}`)
+      setDiffError(`Original XML invalid: ${left.error}`)
       return
     }
 
     const right = parseXMLSafe(activeDoc.diffText ?? "")
     if (!right.ok) {
-      setDiffError(`Right XML invalid: ${right.error}`)
+      setDiffError(`Revised XML invalid: ${right.error}`)
       return
     }
 
@@ -162,7 +162,7 @@ export function useXmlToolboxApp() {
 
     const L = formatXMLText(activeDoc.text, { indent, minify })
     if (!L.ok) {
-      alert(`Left XML invalid: ${L.error}`)
+      alert(`Original XML invalid: ${L.error}`)
       return
     }
     setText(activeDoc.id, L.text)
@@ -170,7 +170,7 @@ export function useXmlToolboxApp() {
     if (showDiff) {
       const R = formatXMLText(activeDoc.diffText ?? "", { indent, minify })
       if (!R.ok) {
-        alert(`Right XML invalid: ${R.error}`)
+        alert(`Revised XML invalid: ${R.error}`)
         return
       }
       setDiffText(activeDoc.id, R.text)

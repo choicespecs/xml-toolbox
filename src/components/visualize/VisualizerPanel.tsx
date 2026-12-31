@@ -113,7 +113,7 @@ export default function VisualizerPanel({ xmlText }: VisualizerPanelProps) {
         markerEnd: { type: MarkerType.ArrowClosed },
         label: e.label,
         labelStyle: { fontSize: 10 },
-        style: { stroke: "#111", strokeWidth: 2, opacity: 0.95 },
+        style: { stroke: "#427780", strokeWidth: 2, opacity: 0.95 },
       }))
 
       setRfNodes(nodes)
@@ -126,9 +126,9 @@ export default function VisualizerPanel({ xmlText }: VisualizerPanelProps) {
     <Card className="w-full h-full">
       <CardHeader>
         <CardTitle>XML Visualizer</CardTitle>
-        <CardDescription>Edges connect parent elements to children. Attributes and text render inline.</CardDescription>
+        <CardDescription>Drag to pan and scroll to zoom. Follow the arrows from parent to child.</CardDescription>
       </CardHeader>
-      <CardContent className="h-[70vh]">
+      <CardContent className="flex-1 min-h-72">
         {errorMessage ? (
           <div className="text-sm text-destructive">{errorMessage}</div>
         ) : rfNodes.length === 0 ? (
@@ -142,7 +142,7 @@ export default function VisualizerPanel({ xmlText }: VisualizerPanelProps) {
               defaultEdgeOptions={{
                 type: "smoothstep",
                 markerEnd: { type: MarkerType.ArrowClosed },
-                style: { stroke: "#111", strokeWidth: 2 },
+                style: { stroke: "#427780", strokeWidth: 2 },
               }}
               fitView
               fitViewOptions={{ padding: 0.2 }}

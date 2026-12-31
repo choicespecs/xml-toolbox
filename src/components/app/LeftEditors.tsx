@@ -1,9 +1,21 @@
 import { useEffect, useRef, useState } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, Plus, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Plus, X, FileCode2, FlaskConical } from "lucide-react"
 import type { Doc } from "@/types"
 import { XmlEditor } from "@/components/app/XmlEditor"
+
+const example = `<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="101" available="true">
+    <title>Distributed Systems</title>
+    <price currency="USD">42.00</price>
+  </book>
+  <book id="102" available="false">
+    <title>Network Programming</title>
+    <price currency="USD">36.00</price>
+  </book>
+</catalog>`
 
 type LeftEditorsProps = {
   docs: Doc[]
@@ -54,16 +66,22 @@ export function LeftEditors({
 
   useEffect(() => { updateScrollAffordances() }, [docs])
 
+  const doc = docs.find(d => d.id === active)
+  useEffect(() => {
+    stripRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" })
+  }, [active])
+
+  const lines = doc?.text.split("\n").length ?? 1
   return (
-    <Tabs value={active} onValueChange={(val) => onActiveChange(val)} className="flex flex-col flex-1 min-h-0">
-      <div className="flex items-center border-b gap-1">
+    <Tabs value={active} onValueChange={(val) => onActiveChange(val)} className="flex flex-col flex-1 min-h-0 gap-0">
+      <div className="document-strip flex items-center border-b gap-1">
         <div className="shrink-0 pl-2">
           <Button type="button" size="icon" variant="ghost" className="h-7 w-7"
             onClick={() => {
               const el = stripRef.current
               if (el) el.scrollBy({ left: -Math.floor(el.clientWidth * 0.9), behavior: "smooth" })
             }}
-            disabled={!canLeft}
+            aria-label="Scroll tabs left" disabled={!canLeft}
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
@@ -72,19 +90,17 @@ export function LeftEditors({
         <div ref={stripRef} className="flex-1 min-w-0 overflow-x-auto">
           <TabsList className="flex h-11 bg-transparent p-0 px-2 gap-1 whitespace-nowrap">
             {docs.map((d) => (
-              <div key={d.id} className="inline-flex">
+              <div key={d.id} className="doc-tab inline-flex">
                 <TabsTrigger value={d.id} className="group relative rounded-t px-3 py-2 data-[state=active]:bg-muted">
-                  <span className="max-w-[8rem] truncate">{d.title}</span>
-                  <span
-                    className="ml-2 h-5 w-5 opacity-60 hover:opacity-100 cursor-pointer inline-flex items-center justify-center"
+                  <FileCode2 size={15} /><span className="max-w-[8rem] truncate">{d.title}</span>
+                </TabsTrigger>
+                  <button type="button"
+                    className="mr-2 h-5 w-5 opacity-60 hover:opacity-100 cursor-pointer inline-flex items-center justify-center"
                     onClick={(e) => { e.stopPropagation(); onCloseTab(d.id) }}
-                    role="button"
-                    tabIndex={0}
                     aria-label={`Close ${d.title}`}
                   >
                     <X className="h-3.5 w-3.5" />
-                  </span>
-                </TabsTrigger>
+                  </button>
               </div>
             ))}
           </TabsList>
@@ -96,7 +112,7 @@ export function LeftEditors({
               const el = stripRef.current
               if (el) el.scrollBy({ left: Math.floor(el.clientWidth * 0.9), behavior: "smooth" })
             }}
-            disabled={!canRight}
+            aria-label="Scroll tabs right" disabled={!canRight}
           >
             <ChevronRight className="h-4 w-4" />
           </Button>
@@ -109,27 +125,27 @@ export function LeftEditors({
         </div>
       </div>
 
-      <div className="flex-1 overflow-hidden min-h-0 p-4">
+      <div className="flex-1 overflow-hidden min-h-0">
         {docs.map((d) => (
           <TabsContent key={d.id} value={d.id} className="h-full m-0">
             {!showDiff ? (
-              <div className="h-full border rounded-md overflow-hidden">
+              <div className="h-full overflow-hidden">
                 <XmlEditor
                   value={d.text}
                   onChange={(v) => onSetText(d.id, v)}
-                  placeholder="<root><element>value</element></root>"
+                  placeholder="Paste XML here or load the example below"
                 />
               </div>
             ) : (
-              <div className="grid grid-rows-2 gap-3 h-full min-h-0">
-                <div className="border rounded-md overflow-hidden min-h-0">
+              <div className="grid grid-rows-2 h-full min-h-0">
+                <div className="compare-source"><h2>Original</h2>
                   <XmlEditor
                     value={d.text}
                     onChange={(v) => onSetText(d.id, v)}
                     placeholder="<root><!-- source / baseline XML --></root>"
                   />
                 </div>
-                <div className="border rounded-md overflow-hidden min-h-0">
+                <div className="compare-source"><h2>Revised</h2>
                   <XmlEditor
                     value={d.diffText ?? ""}
                     onChange={(v) => onSetDiffText(d.id, v)}
@@ -141,6 +157,14 @@ export function LeftEditors({
           </TabsContent>
         ))}
       </div>
+      {doc && <footer className="editor-status">
+        <strong>XML</strong>
+        <span>{lines.toLocaleString()} {lines === 1 ? "line" : "lines"} · {doc.text.length.toLocaleString()} chars</span>
+        {!doc.text && <Button variant="ghost" size="sm" onClick={() => {
+          onSetText(active, example)
+          if (showDiff && !doc.diffText) onSetDiffText(active, example.replace("42.00", "39.00"))
+        }}><FlaskConical />Load example</Button>}
+      </footer>}
     </Tabs>
   )
 }

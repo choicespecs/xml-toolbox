@@ -27,7 +27,7 @@ export default memo(function ContainerNode({ data }: NodeProps<Data>) {
       <Handle type="source" position={Position.Right} id="out" />
 
       {/* header */}
-      <div className="px-3 py-2 border-b flex items-center justify-between">
+      <div className="px-3 py-2 bg-accent text-primary border-b flex items-center justify-between">
         <div className="font-mono text-xs font-semibold truncate" title={title}>
           {`<${title}>`}
         </div>

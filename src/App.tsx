@@ -6,8 +6,9 @@ import { useXmlToolboxApp } from "@/features/app/useXmlToolboxApp"
 export default function App() {
   const app = useXmlToolboxApp()
 
+  const split = app.showDiff || app.showAnalyze || app.showVisualize || app.showXmlToString
   return (
-    <div className="h-screen w-full flex flex-col overflow-hidden">
+    <div className="workbench">
       <TopBar
         showDiff={app.showDiff}
         setShowDiff={app.setShowDiff}
@@ -21,9 +22,9 @@ export default function App() {
         prettify={app.prettify}
       />
 
-      <div className="flex flex-1 min-h-0">
+      <div className={split ? "workspace split" : "workspace"}>
         {/* Left editor */}
-        <div className="w-1/2 flex flex-col border-r min-h-0">
+        <div className="editor-panel">
           <LeftEditors
             docs={app.docs}
             active={app.active}
@@ -37,7 +38,7 @@ export default function App() {
         </div>
 
         {/* Right side */}
-        <RightPane
+        {split && <RightPane
           showDiff={app.showDiff}
           showAnalyze={app.showAnalyze}
           showVisualize={app.showVisualize}
@@ -61,7 +62,7 @@ export default function App() {
           setAnalyzeExpanded={app.setAnalyzeExpanded}
           onAnalyze={app.handleAnalyze}
           onClearAnalyze={app.clearAnalyze}
-        />
+        />}
       </div>
     </div>
   )

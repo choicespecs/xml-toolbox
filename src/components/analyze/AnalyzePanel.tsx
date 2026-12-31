@@ -15,15 +15,15 @@ type AnalyzePanelProps = {
 
 export function AnalyzePanel({ root, error, expanded, setExpanded, onAnalyze, onClear }: AnalyzePanelProps) {
   return (
-    <Card className="w-full max-w-2xl">
+    <Card className="w-full">
       <CardHeader>
         <CardTitle>Analyze XML</CardTitle>
         <CardDescription>Explore elements, attributes, text content, and nested structure.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        <div className="flex gap-2 items-center">
-          <Button onClick={onAnalyze} className="shrink-0">Analyze</Button>
-          <Button variant="outline" onClick={onClear}>Clear Result</Button>
+        <div className="flex flex-wrap gap-2 items-center">
+          <Button onClick={onAnalyze} className="shrink-0">Run analysis</Button>
+          <Button variant="outline" onClick={onClear}>Clear</Button>
         </div>
 
         {error && <div className="text-sm text-destructive break-words">{error}</div>}
@@ -31,11 +31,11 @@ export function AnalyzePanel({ root, error, expanded, setExpanded, onAnalyze, on
         {root ? (
           <InspectTree root={root} expanded={expanded} setExpanded={setExpanded} />
         ) : (
-          !error && <div className="text-sm opacity-70">Click "Analyze" to inspect the left XML.</div>
+          !error && <div className="text-sm opacity-70">Run analysis to see the document tree.</div>
         )}
       </CardContent>
       <CardFooter className="text-xs opacity-60">
-        Click an element row to expand/collapse. Elements show child counts; attributes and text show values.
+        Select an element to show or hide its children.
       </CardFooter>
     </Card>
   )

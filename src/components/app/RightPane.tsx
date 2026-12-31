@@ -71,7 +71,7 @@ export function RightPane(props: Props) {
   } = props
 
   return (
-    <div className="w-1/2 flex flex-col p-4 overflow-y-auto">
+    <div className="results">
       {showXmlToString && (
         <XmlStringOutputCard value={xmlStringOutput} error={xmlStringError} />
       )}

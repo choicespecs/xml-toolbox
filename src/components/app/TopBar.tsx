@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button"
-import { SplitSquareHorizontal } from "lucide-react"
+
+import { CodeXml, FileCode2, GitCompare, ListTree, Network, Quote, WandSparkles, Minimize2 } from "lucide-react"
 import type { Dispatch, SetStateAction } from "react"
 
 type TopBarProps = {
@@ -27,92 +27,33 @@ export function TopBar({
   setShowXmlToString,
   prettify,
 }: TopBarProps) {
+  const modes = [
+    { label: "Editor", icon: FileCode2, active: !showDiff && !showAnalyze && !showVisualize && !showXmlToString },
+    { label: "Compare", icon: GitCompare, active: showDiff },
+    { label: "Analyze", icon: ListTree, active: showAnalyze },
+    { label: "Visualize", icon: Network, active: showVisualize },
+    { label: "XML → String", icon: Quote, active: showXmlToString },
+  ]
   return (
-    <div className="flex items-center justify-between border-b bg-background/60 px-4 py-2">
-      <div className="flex items-center gap-2 flex-wrap">
-        <Button
-          size="sm"
-          variant={showDiff ? "default" : "outline"}
-          onClick={() => {
-            setShowDiff((prev) => {
-              const next = !prev
-              if (next) {
-                setShowAnalyze(false)
-                setShowVisualize(false)
-                setShowXmlToString(false)
-              }
-              return next
-            })
-          }}
-        >
-          <SplitSquareHorizontal className="mr-2 h-4 w-4" /> Difference
-        </Button>
-
-        <Button
-          size="sm"
-          variant={showAnalyze ? "default" : "outline"}
-          onClick={() => {
-            setShowAnalyze((prev) => {
-              const next = !prev
-              if (next) {
-                setShowDiff(false)
-                setShowVisualize(false)
-                setShowXmlToString(false)
-              }
-              return next
-            })
-          }}
-        >
-          Analyze
-        </Button>
-
-        <Button
-          size="sm"
-          variant={showVisualize ? "default" : "outline"}
-          onClick={() => {
-            setShowVisualize((prev) => {
-              const next = !prev
-              if (next) {
-                setShowDiff(false)
-                setShowAnalyze(false)
-                setShowXmlToString(false)
-              }
-              return next
-            })
-          }}
-        >
-          Visualize
-        </Button>
-
-        <Button
-          size="sm"
-          variant={showXmlToString ? "default" : "outline"}
-          onClick={toggleXmlToString}
-        >
-          XML → String
-        </Button>
+    <header className="tool-header">
+      <h1><CodeXml /> XML Toolbox</h1>
+      <nav aria-label="XML tools">
+        {modes.map(({ label, icon: Icon, active }) => (
+          <button key={label} aria-pressed={active} onClick={() => {
+            if (label === "XML → String") return toggleXmlToString()
+            setShowDiff(label === "Compare" && !active)
+            setShowAnalyze(label === "Analyze" && !active)
+            setShowVisualize(label === "Visualize" && !active)
+            setShowXmlToString(false)
+          }}>
+            <Icon />{label}
+          </button>
+        ))}
+      </nav>
+      <div className="format-actions">
+        <button onClick={() => prettify(false)}><WandSparkles />Format</button>
+        <button onClick={() => prettify(true)}><Minimize2 />Minify</button>
       </div>
-
-      <div className="text-xs opacity-70">
-        {!showDiff && !showAnalyze && !showVisualize && !showXmlToString
-          ? "Single editor"
-          : showDiff
-          ? "Split view enabled"
-          : showAnalyze
-          ? "Analyze XML structure"
-          : showVisualize
-          ? "Graph view"
-          : "XML → String"}
-      </div>
-
-      <div className="flex items-center gap-2">
-        <Button size="sm" variant="outline" onClick={() => prettify(false)}>
-          Prettify
-        </Button>
-        <Button size="sm" variant="outline" onClick={() => prettify(true)}>
-          Minify
-        </Button>
-      </div>
-    </div>
+    </header>
   )
 }
